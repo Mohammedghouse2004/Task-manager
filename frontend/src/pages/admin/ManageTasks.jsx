@@ -9,10 +9,8 @@ import toast from "react-hot-toast"
 
 const ManageTasks = () => {
   const [allTasks, setAllTasks] = useState([])
-  const [tabs, setTabs] = useState("All")
+  const [tabs, setTabs] = useState([])
   const [filterStatus, setFilterStatus] = useState("All")
-
-  console.log(tabs)
 
   const navigate = useNavigate()
 
@@ -25,7 +23,7 @@ const ManageTasks = () => {
       })
 
       if (response?.data) {
-        setAllTasks(response.data?.tasks?.length > 0 ? response.data.tasks : [])
+        setAllTasks(response.data?.tasks || [])
       }
 
       const statusSummary = response.data?.statusSummary || {}
@@ -53,71 +51,78 @@ const ManageTasks = () => {
         responseType: "blob",
       })
 
-      // create a url for the blob
       const url = window.URL.createObjectURL(new Blob([response.data]))
       const link = document.createElement("a")
 
       link.href = url
-
       link.setAttribute("download", "tasks_details.xlsx")
       document.body.appendChild(link)
 
       link.click()
-
       document.body.removeChild(link)
       window.URL.revokeObjectURL(url)
     } catch (error) {
-      console.log("Error downloading task-details report: ", error)
-      toast.error("Error downloading task-details report. Please try again!")
+      toast.error("Error downloading report")
     }
   }
 
   useEffect(() => {
-    getAllTasks(filterStatus)
-
-    return () => {}
+    getAllTasks()
   }, [filterStatus])
+
+  const getCount = (status) => {
+    if (status === "All") return allTasks.length
+    return allTasks.filter((t) => t.status === status).length
+  }
 
   return (
     <DashboardLayout activeMenu={"Manage Task"}>
-      <div className="my-6 px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-6">
-          <div className="flex items-center justify-between gap-4 w-full md:w-auto ">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
-              My Tasks
-            </h2>
+      <div className="px-6 py-6 space-y-8">
 
-            <button
-              className="md:hidden px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-200 font-medium shadow-sm hover:shadow-md cursor-pointer"
-              onClick={handleDownloadReport}
-              type="button"
-            >
-              Download
-            </button>
-          </div>
+        {/* 🔥 HEADER */}
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+          <h2 className="text-3xl font-bold text-white">My Tasks</h2>
 
-          {allTasks?.length > 0 && (
-            <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
-              <TaskStatusTabs
-                tabs={tabs}
-                activeTab={filterStatus}
-                setActiveTab={setFilterStatus}
-              />
-
-              <button
-                className="hidden md:flex items-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-all duration-200 font-medium shadow-sm hover:shadow-md active:scale-95 cursor-pointer"
-                onClick={handleDownloadReport}
-                type="button"
-              >
-                <FaFileLines className="text-lg" />
-                <span>Download Report</span>
-              </button>
-            </div>
-          )}
+          <button
+            onClick={handleDownloadReport}
+            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 px-5 py-2.5 rounded-lg text-white shadow-lg"
+          >
+            <FaFileLines />
+            Download Report
+          </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-          {allTasks?.map((item, index) => (
+        {/* 🔥 FILTER TABS */}
+        <div className="flex gap-6 text-gray-300 font-medium">
+          {tabs.map((tab) => (
+            <button
+              key={tab.label}
+              onClick={() => setFilterStatus(tab.label)}
+              className={`flex items-center gap-2 ${
+                filterStatus === tab.label
+                  ? "text-white font-semibold"
+                  : ""
+              }`}
+            >
+              {tab.label}
+              <span className="bg-white/20 px-2 py-0.5 rounded-full text-xs">
+                {tab.count}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        {/* 🔥 STATS CARDS */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+          <StatCard title="Total Tasks" value={getCount("All")} color="blue" />
+          <StatCard title="Pending Tasks" value={getCount("Pending")} color="yellow" />
+          <StatCard title="In Progress" value={getCount("In Progress")} color="green" />
+          <StatCard title="Completed" value={getCount("Completed")} color="red" />
+        </div>
+
+        {/* 🔥 TASK LIST */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {allTasks.map((item) => (
             <TaskCard
               key={item._id}
               title={item.title}
@@ -127,7 +132,7 @@ const ManageTasks = () => {
               progress={item.progress}
               createdAt={item.createdAt}
               dueDate={item.dueDate}
-              assignedTo={item.assignedTo?.map((item) => item.profileImageUrl)}
+              assignedTo={item.assignedTo?.map((u) => u.profileImageUrl)}
               attachmentCount={item.attachments?.length || 0}
               completedTodoCount={item.completedTodoCount || 0}
               todoChecklist={item.todoChecklist || []}
@@ -141,3 +146,19 @@ const ManageTasks = () => {
 }
 
 export default ManageTasks
+
+const StatCard = ({ title, value, color }) => {
+  const colors = {
+    blue: "border-blue-500",
+    yellow: "border-yellow-500",
+    green: "border-green-500",
+    red: "border-red-500",
+  }
+
+  return (
+    <div className={`bg-white rounded-xl p-5 border-l-4 ${colors[color]} shadow-md`}>
+      <p className="text-gray-500 text-sm">{title}</p>
+      <h2 className="text-2xl font-bold text-gray-800">{value}</h2>
+    </div>
+  )
+}

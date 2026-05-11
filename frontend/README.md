@@ -1,12 +1,152 @@
-# React + Vite
+# 🚀 TaskFlow – Task Management System (MERN Stack)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+TaskFlow is a full-stack task management web application designed to help users efficiently create, manage, and track tasks. The system supports role-based access, real-time progress tracking, and a clean, responsive UI.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🔥 Features
 
-## Expanding the ESLint configuration
+* 🔐 User Authentication (JWT + bcrypt)
+* 👤 Role-Based Access (Admin & User)
+* 📝 Create, Update, Delete Tasks
+* 📊 Task Status Tracking (Pending, In Progress, Completed)
+* ⚡ Priority Levels (Low, Medium, High)
+* ✅ Checklist-Based Progress Tracking
+* 📅 Due Date Management
+* 📎 File Attachments Support
+* 📈 Dashboard with Task Distribution & Progress
+* 📥 Export Task Report
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+* React.js
+* Tailwind CSS
+* Redux Toolkit
+
+### Backend
+
+* Node.js
+* Express.js
+
+### Database
+
+* MongoDB Atlas
+
+### Authentication
+
+* JSON Web Token (JWT)
+* bcrypt.js
+
+---
+
+## 📂 Project Structure
+
+```
+Task-Manager/
+│
+├── frontend/        # React Application
+├── backend/         # Node.js + Express API
+└── README.md
+```
+
+---
+
+## ⚙️ Installation & Setup
+
+### 1️⃣ Clone Repository
+
+```bash
+git clone https://github.com/yourusername/task-manager.git
+cd task-manager
+```
+
+---
+
+### 2️⃣ Install Dependencies
+
+#### Backend
+
+```bash
+cd backend
+npm install
+```
+
+#### Frontend
+
+```bash
+cd ../frontend
+npm install
+```
+
+---
+
+### 3️⃣ Environment Variables
+
+Create `.env` file inside **backend**:
+
+```env
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+ADMIN_JOIN_CODE=admin123
+```
+
+---
+
+### 4️⃣ Run Application
+
+#### Start Backend
+
+```bash
+npm start
+```
+
+#### Start Frontend
+
+```bash
+npm run dev
+```
+
+---
+
+## 🌐 Application Flow
+
+1. User signs up / logs in
+2. JWT token is generated and stored securely
+3. User creates tasks with priority, due date, and checklist
+4. Tasks are stored in MongoDB
+5. Dashboard displays task progress and statistics
+6. Progress updates dynamically based on completed checklist items
+
+---
+
+## 📊 Key Highlights
+
+* Dynamic progress calculation based on checklist completion
+* Clean glassmorphism UI design
+* Fully responsive layout
+* Secure authentication & protected routes
+
+---
+
+## 🚀 Future Enhancements
+
+* 🔔 Real-time notifications
+* 🌙 Dark/Light mode toggle
+* 📱 Mobile app version
+* 👥 Team collaboration features
+
+---
+
+## 👨‍💻 Author
+
+**Mohammed Ghouse**
+
+---
+
+## 💡 Note
+
+This project was developed as part of a full-stack learning experience, focusing on real-world application architecture, authentication, and UI/UX design.

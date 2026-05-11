@@ -44,7 +44,7 @@ const TodoListInput = ({ todoList, setTodoList }) => {
       <div className="flex items-center gap-5 mt-4">
         <input
           type="text"
-          placeholder="Add a new task"
+          placeholder="Add a new todo task"
           value={option}
           onChange={(e) => setOption(e.target.value)}
           className="w-full text-[13px] text-black outline-none bg-white border border-gray-300 px-3 py-2 rounded-md"

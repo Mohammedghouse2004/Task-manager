@@ -13,27 +13,28 @@ import { fileURLToPath } from "url"
 
 dotenv.config()
 
-const __filename = fileURLToPath(import.meta.url)
+const __filename = fileURLToPath(
+    import.meta.url)
 const __dirname = path.dirname(__filename)
 
 mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log("Database is connected")
-  })
-  .catch((err) => {
-    console.log(err)
-  })
+    .connect(process.env.MONGO_URI)
+    .then(() => {
+        console.log("Database is connected")
+    })
+    .catch((err) => {
+        console.log(err)
+    })
 
 const app = express()
 
 // Middleware to handle cors
 app.use(
-  cors({
-    origin: process.env.FRONT_END_URL || "http://localhost:5174",
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    credentials: true,
-  })
+    cors({
+        origin: process.env.FRONT_END_URL || "http://localhost:5173",
+        methods: ["GET", "POST", "PUT", "DELETE"],
+        credentials: true,
+    })
 )
 
 // Middleware to handle JSON object in req body
@@ -42,7 +43,7 @@ app.use(express.json())
 app.use(cookieParser())
 
 app.listen(3000, () => {
-  console.log("Server is running on port 3000!")
+    console.log("Server is running on port 3000!")
 })
 
 app.use("/api/auth", authRoutes)
@@ -54,13 +55,13 @@ app.use("/api/reports", reportRoutes)
 app.use("/uploads", express.static(path.join(__dirname, "uploads")))
 
 app.use((err, req, res, next) => {
-  const statusCode = err.statusCode || 500
+    const statusCode = err.statusCode || 500
 
-  const message = err.message || "Internal Server Error"
+    const message = err.message || "Internal Server Error"
 
-  res.status(statusCode).json({
-    success: false,
-    statusCode,
-    message,
-  })
+    res.status(statusCode).json({
+        success: false,
+        statusCode,
+        message,
+    })
 })

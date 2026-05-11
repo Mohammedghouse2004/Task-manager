@@ -37,7 +37,7 @@ const App = () => {
             <Route path="/user/task-details/:id" element={<TaskDetails />} />
           </Route>
 
-          {/* Default Route */}
+        
           <Route path="/" element={<Root />} />
         </Routes>
       </BrowserRouter>
