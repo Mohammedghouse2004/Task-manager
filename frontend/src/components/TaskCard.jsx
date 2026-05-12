@@ -9,20 +9,19 @@ const TaskCard = ({
   description,
   priority,
   status,
-  progress, // (kept but not used now)
+  progress, 
   createdAt,
   dueDate,
   assignedTo,
   attachmentCount,
-  completedTodoCount, // (kept but not used now)
+  completedTodoCount, 
   todoChecklist = [],
   onClick,
 }) => {
-  // ✅ Calculate completed todos dynamically
+ 
   const completedCount =
     todoChecklist?.filter((item) => item.completed).length || 0;
 
-  // ✅ Calculate progress dynamically
   const progressValue =
     todoChecklist?.length > 0
       ? (completedCount / todoChecklist.length) * 100
